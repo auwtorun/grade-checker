@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0d0f18;
+    color: #dde3f8;
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0f18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2f48;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4060;
+  }
+}
+
+@layer components {
+  /* ── Inputs ── */
+  .input {
+    @apply w-full bg-surface2 border border-border rounded-xl text-text font-sans text-sm px-3.5 py-2.5
+           outline-none transition-colors duration-150 placeholder:text-muted
+           focus:border-accent;
+  }
+
+  select.input option {
+    background: #1c1f2e;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent text-white font-semibold text-sm
+           px-4 py-2.5 rounded-xl border-none cursor-pointer
+           transition-all duration-150 hover:opacity-85 hover:-translate-y-px active:translate-y-0
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-muted font-medium text-sm
+           px-4 py-2.5 rounded-xl border border-border cursor-pointer
+           transition-all duration-150 hover:border-accent hover:text-accent
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 bg-red/90 text-white font-semibold text-sm
+           px-3.5 py-2.5 rounded-xl border-none cursor-pointer
+           transition-all duration-150 hover:bg-red active:scale-95;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-2 bg-green/90 text-bg font-semibold text-sm
+           px-4 py-2.5 rounded-xl border-none cursor-pointer
+           transition-all duration-150 hover:bg-green active:scale-95;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-surface border border-border rounded-xl2;
+  }
+
+  .card2 {
+    @apply bg-surface2 border border-border rounded-xl;
+  }
+
+  /* ── Chips / Badges ── */
+  .chip {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold font-mono;
+  }
+  .chip-blue   { @apply bg-accent/10 text-accent border border-accent/20; }
+  .chip-green  { @apply bg-green/10 text-green border border-green/20; }
+  .chip-red    { @apply bg-red/10 text-red border border-red/20; }
+  .chip-amber  { @apply bg-amber/10 text-amber border border-amber/20; }
+  .chip-muted  { @apply bg-surface3 text-muted border border-border; }
+
+  /* ── Progress bar ── */
+  .progress-track {
+    @apply bg-surface3 rounded-full overflow-hidden;
+    height: 6px;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: linear-gradient(90deg, #5b8def, #1fd6a0);
+  }
+
+  /* ── Soal cell ── */
+  .soal-cell {
+    @apply flex items-center justify-center rounded-lg font-mono font-semibold
+           transition-all duration-100 select-none;
+    font-size: 11px;
+    width: 34px;
+    height: 34px;
+    border: 2px solid transparent;
+  }
+  .soal-cell-pending {
+    @apply bg-surface3 text-muted border-border/60;
+  }
+  .soal-cell-correct {
+    @apply bg-green/10 text-green border-green/30 cursor-default;
+  }
+  .soal-cell-wrong {
+    @apply bg-red/10 text-red border-red/30 cursor-pointer hover:bg-red/20;
+  }
+  .soal-cell-in-range {
+    @apply bg-accent/10 text-accent border-accent/30 cursor-pointer hover:bg-accent/20;
+  }
+  .soal-cell-in-range-wrong {
+    @apply bg-red/20 text-red border-red cursor-pointer hover:bg-red/30;
+  }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    @apply fixed inset-0 flex items-center justify-center z-50 p-4;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+  }
+  .modal-box {
+    @apply card p-7 w-full max-h-[90vh] overflow-y-auto animate-fade-up;
+  }
+
+  /* ── Tab button ── */
+  .tab-btn {
+    @apply px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer
+           transition-all duration-150 border-none font-sans;
+  }
+  .tab-btn-active   { @apply bg-accent text-white; }
+  .tab-btn-inactive { @apply bg-transparent text-muted hover:text-text; }
+}
